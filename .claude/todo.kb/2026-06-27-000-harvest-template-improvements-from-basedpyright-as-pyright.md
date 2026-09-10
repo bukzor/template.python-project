@@ -71,6 +71,11 @@ Three concrete divergences already surfaced — all present in
       `copier-template/`, so generated repos get none. Add a `ci.yml` (strict
       pyright + pytest) and optionally `dependabot.yml`. _Upstream-generic._
 
+The release/CD findings from that same repo are large enough to drown this
+checklist, so they live in a sibling task:
+`2026-09-10-000-port-the-release-pipeline-from-basedpyright-as-pyright.md`. Its
+Part 4 depends on the "no CI is scaffolded" item above.
+
 ## Success Criteria
 
 - [ ] Every hunk in `scaffold-baseline..HEAD` has been triaged (none ignored).
