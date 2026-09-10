@@ -155,12 +155,11 @@ Discovered by running it; each is cheap to document and expensive to rediscover.
       **Six** are `CLAUDE.md` carriers declaring a skill: `Skill(llm-subtask)`
       (`.claude/ideas.kb/`, `.claude/todo.kb/`), `Skill(llm-kb)` (root),
       `Skill(llm-discourse-graph)` (`discourse.kb/`), and `Skill(llm-design-kb)`
-      (`docs/dev/design/`, `docs/dev/technical-policy.kb/`). Decide each:
-      **delete** where the skill's own `description:` already names that
-      occasion — the declaration is a second copy of a trigger that already
-      routes — and **migrate** to `triggers:` with a stated juncture only where
-      the condition is genuinely repo-specific. Migrating first produces a
-      well-formed duplicate, which lints clean and is still wrong.
+      (`docs/dev/design/`, `docs/dev/technical-policy.kb/`). Each needs a
+      decision, and the criterion for deciding is unsettled upstream — don't
+      improvise one here. The trap to know about: migrating a declaration whose
+      occasion the skill's own `description:` already names produces a
+      well-formed duplicate, which lints clean and is still a second copy.
 
       **Fifteen** are false positives, and no edit here can fix them: the
       `discourse.kb/` claims and questions whose `depends: [claims.kb/….md]` is
