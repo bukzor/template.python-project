@@ -30,14 +30,17 @@ Each scope's own `CLAUDE.md` governs what belongs there.
 For template development:
 
 ```bash
+# Load .envrc: .venv/bin on PATH, basedpyright selected
+direnv allow
+
 # Install development dependencies
 uv sync
 
 # Install pre-commit hooks
-uv run pre-commit install
+pre-commit install
 
 # Test the setup
-uv run pre-commit run --all-files
+pre-commit run --all-files
 
 # Run acceptance tests
 ./lib/ci/acceptance-test
@@ -45,16 +48,16 @@ uv run pre-commit run --all-files
 
 ## Development Commands
 
-- **Format code**: `uv run black .`
-- **Type check**: `uv run pyright`
-- **Run pre-commit**: `uv run pre-commit run`
+- **Format code**: `black .`
+- **Type check**: `pyright`
+- **Run pre-commit**: `pre-commit run`
 - **Install package in dev mode**: `uv pip install -e .`
 
 ## Features Included
 
-- ✅ **Pyright** in strict mode for type checking
+- ✅ **basedpyright** in `all` mode for type checking
 - ✅ **Black** for code formatting
-- ✅ **Pre-commit hooks** using `uv run` for consistent tooling
+- ✅ **Pre-commit hooks** running the venv's tools, for consistent tooling
 - ✅ **direnv** support with `.envrc`
 - ✅ **Minimal gitignore** with only build products
 - ✅ **Python 3.13+** requirement
@@ -73,8 +76,8 @@ To modify the template, edit files in `copier-template/` and test with:
 
 ## Pre-commit Hooks
 
-The template includes local pre-commit hooks that use `uv run` to ensure
-consistent virtual environment usage:
+The template includes local pre-commit hooks that run the tools in `.venv`, so
+pre-commit and your shell always agree on versions:
 
 - **black**: Auto-formats Python code
 - **pyright**: Type checking (runs on whole repo for thorough checking)

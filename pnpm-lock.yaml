@@ -14,9 +14,6 @@ importers:
       prettier-plugin-toml:
         specifier: ^2.0.6
         version: 2.0.6(prettier@3.8.1)
-      pyright:
-        specifier: ^1.1.405
-        version: 1.1.408
 
 packages:
 
@@ -25,11 +22,6 @@ packages:
 
   '@taplo/lib@0.5.0':
     resolution: {integrity: sha512-+xIqpQXJco3T+VGaTTwmhxLa51qpkQxCjRwezjFZgr+l21ExlywJFcDfTrNmL6lG6tqb0h8GyJKO3UPGPtSCWg==}
-
-  fsevents@2.3.3:
-    resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
-    engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
-    os: [darwin]
 
   prettier-plugin-toml@2.0.6:
     resolution: {integrity: sha512-12N/wBuHa9jd/KVy9pRP20NMKxQfQLMseQCt66lIbLaPLItvGUcSIryE1eZZMJ7loSws6Ig3M2Elc2EreNh76w==}
@@ -42,11 +34,6 @@ packages:
     engines: {node: '>=14'}
     hasBin: true
 
-  pyright@1.1.408:
-    resolution: {integrity: sha512-N61pxaLLCsPcUuPPHMNIrGoZgGBgrbjBX5UqkaT5UV8NVZdL7ExsO6N3ectv1DzAUsLOzdlyqoYtX76u8eF4YA==}
-    engines: {node: '>=14.0.0'}
-    hasBin: true
-
 snapshots:
 
   '@taplo/core@0.2.0': {}
@@ -55,16 +42,9 @@ snapshots:
     dependencies:
       '@taplo/core': 0.2.0
 
-  fsevents@2.3.3:
-    optional: true
-
   prettier-plugin-toml@2.0.6(prettier@3.8.1):
     dependencies:
       '@taplo/lib': 0.5.0
       prettier: 3.8.1
 
   prettier@3.8.1: {}
-
-  pyright@1.1.408:
-    optionalDependencies:
-      fsevents: 2.3.3

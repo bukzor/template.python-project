@@ -81,7 +81,7 @@ dependencies = []
 dev = [
   "black>=25.1.0",
   "copier>=9.4.1",
-  "pyright>=1.1.405",
+  "basedpyright-as-pyright>=0.1.0",
   "pre-commit>=4.3.0",
   # ... all baseline Python tooling
 ]

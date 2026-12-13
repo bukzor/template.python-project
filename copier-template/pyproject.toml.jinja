@@ -18,7 +18,7 @@ dev = [
   "hypothesis>=6.139.1",
   "isort>=5.13.2",
   "pre-commit>=4.3.0",
-  "pyright>=1.1.405",
+  "basedpyright-as-pyright>=0.1.0",
   "pytest>=8.4.2",
   "pytest-pyright>=0.0.6",
   "pyupgrade>=3.19.0",
@@ -30,14 +30,8 @@ python_classes = ["Describe*", "When*", "Test*"]
 python_functions = ["it_*", "test_*"]
 
 [tool.pyright]
-typeCheckingMode = "strict"
-analyzeUnannotatedFunctions = true
-reportIncompatibleMethodOverride = "error"
+typeCheckingMode = "all"
 pythonVersion = "{{ python_version }}"
-enableTypeIgnoreComments = true
 reportPrivateUsage = "warning"
-reportConstantRedefinition = "error"
-reportIncompatibleVariableOverride = "error"
-reportMissingImports = "error"
 reportMissingTypeStubs = false
 exclude = [".venv", "__pycache__", "node_modules", "trash", "typesafety"]

@@ -8,10 +8,12 @@ modern tooling and best practices.
 - **Python 3.10+** with configurable minimum version
 - **[uv](https://github.com/astral-sh/uv)** for fast dependency management
 - **[Black](https://black.readthedocs.io/)** for code formatting
-- **[Pyright](https://github.com/microsoft/pyright)** in strict mode for type
-  checking
-- **[pre-commit](https://pre-commit.com/)** hooks integrated with uv
-- **direnv** support with `.envrc`
+- **[basedpyright](https://github.com/DetachHead/basedpyright)** in `all` mode
+  for type checking, via
+  [basedpyright-as-pyright](https://github.com/bukzor/basedpyright-as-pyright)
+- **[pre-commit](https://pre-commit.com/)** hooks running the venv's tools
+- **direnv** support with `.envrc`, which CI loads too
+- **GitHub Actions CI** running the pre-commit hooks
 - **Local development environment** package structure (`lib/local-devenv/`)
 
 ## Using This Template
@@ -24,11 +26,12 @@ copier copy gh:bukzor/template.python-project your-project-name
 cd your-project-name
 
 # Install dependencies and hooks
+direnv allow
 uv sync
-uv run pre-commit install
+pre-commit install
 
 # Verify setup
-uv run pre-commit run --all-files
+pre-commit run --all-files
 ```
 
 ## Template Development
@@ -60,6 +63,7 @@ Projects created from this template include:
 
 - `pyproject.toml` - Python project configuration with development dependencies
 - `.pre-commit-config.yaml` - Pre-commit hooks for black and pyright
+- `.github/workflows/ci.yml` - CI: the pre-commit hooks, under the same `.envrc`
 - `main.py` - Simple starter file
 - `lib/local-devenv/` - Template-managed development tooling (future feature)
 - `.envrc` - direnv configuration for automatic environment activation

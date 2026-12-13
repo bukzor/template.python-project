@@ -9,18 +9,21 @@
 git clone https://github.com/{% if github_username %}{{ github_username }}{% else %}USERNAME{% endif %}/{{ project_name }}
 cd {{ project_name }}
 
+# Load .envrc: .venv/bin on PATH, basedpyright selected
+direnv allow
+
 # Install dependencies
 uv sync
 
 # Install pre-commit hooks (optional but recommended)
-uv run pre-commit install
+pre-commit install
 ```
 
 ## Usage
 
 ```bash
 # Run the main script
-uv run python main.py
+python main.py
 
 # Or install and run as a package
 uv pip install -e .
@@ -31,16 +34,16 @@ uv pip install -e .
 
 ```bash
 # Format code
-uv run black .
+black .
 
 # Type check
-uv run pyright
+pyright
 
 # Run tests
-uv run pytest
+pytest
 
 # Run pre-commit hooks
-uv run pre-commit run --all-files
+pre-commit run --all-files
 ```
 
 ## Contributing

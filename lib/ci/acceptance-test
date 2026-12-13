@@ -44,8 +44,9 @@ git add .
 direnv allow .
 eval "$(direnv export bash)"
 
-# Run pre-commit hooks
-uv run pre-commit run --all-files
+# Install, then run pre-commit hooks from the venv that .envrc put on PATH
+uv sync
+pre-commit run --all-files
 
 if [ $? -ne 0 ]; then
     echo -e "${RED}❌ Pre-commit hooks failed${NC}"

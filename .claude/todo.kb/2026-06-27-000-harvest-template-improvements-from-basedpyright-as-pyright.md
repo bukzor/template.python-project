@@ -67,9 +67,13 @@ Three concrete divergences already surfaced — all present in
       Resolved 2026-08-21 (commit `b9391bd`): pinned to `>=0.0.6`, alongside
       four other one-line scaffold fixes (license mismatch, hardcoded
       `pyupgrade` target, stale `pre-commit-hooks` rev, missing PyPI metadata).
-- [ ] **no CI is scaffolded** — the template's workflows live outside
+- [x] **no CI is scaffolded** — the template's workflows live outside
       `copier-template/`, so generated repos get none. Add a `ci.yml` (strict
       pyright + pytest) and optionally `dependabot.yml`. _Upstream-generic._
+      Resolved 2026-12-13: `copier-template/.github/workflows/ci.yml` loads
+      `.envrc` via `direnv export gha` and runs the pre-commit hooks
+      (basedpyright `all`). Not done: pytest (a fresh scaffold has no tests, and
+      pytest exits 5 on none) and `dependabot.yml`.
 
 The release/CD findings from that same repo are large enough to drown this
 checklist, so they live in a sibling task:

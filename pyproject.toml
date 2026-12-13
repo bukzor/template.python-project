@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Python project template with copier support"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = ["llm-kb"]
+dependencies = []
 
 [dependency-groups]
 dev = [
@@ -13,7 +13,7 @@ dev = [
   "hypothesis>=6.139.1",
   "isort>=5.13.2",
   "pre-commit>=4.3.0",
-  "pyright>=1.1.405",
+  "basedpyright-as-pyright>=0.1.0",
   "pytest>=8.4.2",
   "pyupgrade>=3.19.0",
 ]
@@ -22,17 +22,11 @@ dev = [
 addopts = "--doctest-modules"
 
 [tool.pyright]
-typeCheckingMode = "strict"
-analyzeUnannotatedFunctions = true
-reportIncompatibleMethodOverride = "error"
+typeCheckingMode = "all"
 pythonVersion = "3.13"
-enableTypeIgnoreComments = true
 reportPrivateUsage = "warning"
-reportConstantRedefinition = "error"
-reportIncompatibleVariableOverride = "error"
-reportMissingImports = "error"
 reportMissingTypeStubs = false
 exclude = [".venv", "__pycache__", "node_modules", "trash"]
 
-[tool.uv.sources]
-llm-kb = { path = "../bukzor-agent-skills/llm-kb", editable = true }
+# llm-kb returns as a dev dependency once it is on PyPI; a sibling-checkout
+# path source breaks `uv sync` anywhere else, CI included.
